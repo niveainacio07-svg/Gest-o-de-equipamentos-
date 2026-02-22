@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Equipamentos de TI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== ESTRUTURA HTML DO SISTEMA ===== -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Gestão de Equipamentos TI</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="equipamentos">Equipamentos</a></li>
+                        <li><a href="#" class="nav-link" data-page="transferencias">Transferências</a></li>
+                        <li><a href="#" class="nav-link" data-page="manutencoes">Manutenções</a></li>
+                        <li><a href="#" class="nav-link" data-page="relatorios">Relatórios</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <!-- ===== PÁGINA DASHBOARD ===== -->
+        <div id="dashboard" class="page active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Visão Geral</h2>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <h3 id="total-equipamentos">0</h3>
+                        <p>Total de Equipamentos</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3 id="equipamentos-disponiveis">0</h3>
+                        <p>Equipamentos Disponíveis</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3 id="transferencias-ativas">0</h3>
+                        <p>Transferências Ativas</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3 id="equipamentos-manutencao">0</h3>
+                        <p>Em Manutenção</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Equipamentos Recentes</h2>
+                </div>
+                <table id="recent-equipments">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Categoria</th>
+                            <th>Nome/Modelo</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== PÁGINA EQUIPAMENTOS ===== -->
+        <div id="equipamentos" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Gestão de Equipamentos</h2>
+                    <button class="btn btn-primary" id="btn-novo-equipamento">Novo Equipamento</button>
+                </div>
+                
+                <div class="filtros">
+                    <div class="form-group" style="flex: 1;">
+                        <input type="text" id="busca-equipamento" class="form-control" placeholder="Buscar equipamento...">
+                    </div>
+                    <div class="filtro-group">
+                        <label for="filtro-categoria">Categoria</label>
+                        <select id="filtro-categoria" class="form-control">
+                            <option value="">Todas</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Notebook">Notebook</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Impressora">Impressora</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="filtro-group">
+                        <label for="filtro-status">Status</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="Disponível">Disponível</option>
+                            <option value="Em uso">Em uso</option>
+                            <option value="Em manutenção">Em manutenção</option>
+                            <option value="Descartado">Descartado</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table id="tabela-equipamentos">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Categoria</th>
+                            <th>Nome/Modelo</th>
+                            <th>Nº Série</th>
+                            <th>Estado</th>
+                            <th>Localização</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== PÁGINA TRANSFERÊNCIAS ===== -->
+        <div id="transferencias" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Registro de Transferências</h2>
+                    <button class="btn btn-primary" id="btn-nova-transferencia">Nova Transferência</button>
+                </div>
+                
+                <div class="filtros">
+                    <div class="filtro-group">
+                        <label for="filtro-tipo-transferencia">Tipo</label>
+                        <select id="filtro-tipo-transferencia" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="Empréstimo">Empréstimo</option>
+                            <option value="Alocação Departamental">Alocação Departamental</option>
+                            <option value="Alocação Orgânica">Alocação Orgânica</option>
+                            <option value="Transferência Externa">Transferência Externa</option>
+                        </select>
+                    </div>
+                    <div class="filtro-group">
+                        <label for="filtro-status-transferencia">Status</label>
+                        <select id="filtro-status-transferencia" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Finalizado">Finalizado</option>
+                            <option value="Atrasado">Atrasado</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table id="tabela-transferencias">
+                    <thead>
+                        <tr>
+                            <th>Equipamento</th>
+                            <th>Tipo</th>
+                            <th>Destino</th>
+                            <th>Responsável</th>
+                            <th>Data Saída</th>
+                            <th>Previsão Retorno</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== PÁGINA MANUTENÇÕES ===== -->
+        <div id="manutencoes" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Histórico de Manutenções</h2>
+                    <button class="btn btn-primary" id="btn-nova-manutencao">Nova Manutenção</button>
+                </div>
+                
+                <div class="filtros">
+                    <div class="filtro-group">
+                        <label for="filtro-tipo-manutencao">Tipo</label>
+                        <select id="filtro-tipo-manutencao" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="Preventiva">Preventiva</option>
+                            <option value="Corretiva">Corretiva</option>
+                            <option value="Preditiva">Preditiva</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table id="tabela-manutencoes">
+                    <thead>
+                        <tr>
+                            <th>Equipamento</th>
+                            <th>Data</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Técnico</th>
+                            <th>Custo (MT)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== PÁGINA RELATÓRIOS ===== -->
+        <div id="relatorios" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Relatórios</h2>
+                </div>
+                
+                <div class="relatorio-opcoes">
+                    <div class="relatorio-opcao" data-relatorio="equipamentos">
+                        <h3>Relatório de Equipamentos</h3>
+                        <p>Relatório completo com todos os equipamentos cadastrados no sistema.</p>
+                        <button class="btn btn-primary">Gerar Relatório</button>
+                    </div>
+                    
+                    <div class="relatorio-opcao" data-relatorio="transferencias">
+                        <h3>Relatório de Transferências</h3>
+                        <p>Relatório de transferências ativas e históricos.</p>
+                        <button class="btn btn-primary">Gerar Relatório</button>
+                    </div>
+                    
+                    <div class="relatorio-opcao" data-relatorio="manutencoes">
+                        <h3>Relatório de Manutenções</h3>
+                        <p>Relatório de manutenções realizadas por período.</p>
+                        <button class="btn btn-primary">Gerar Relatório</button>
+                    </div>
+                    
+                    <div class="relatorio-opcao" data-relatorio="status">
+                        <h3>Relatório de Status</h3>
+                        <p>Relatório com o status atual de todos os equipamentos.</p>
+                        <button class="btn btn-primary">Gerar Relatório</button>
+                    </div>
+                </div>
+                
+                <div id="relatorio-gerado" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h2 class="card-title" id="relatorio-titulo">Relatório</h2>
+                        <button class="btn btn-success" id="btn-imprimir-relatorio">Imprimir/Exportar</button>
+                    </div>
+                    <div id="relatorio-conteudo">
+                        <!-- Conteúdo do relatório será gerado aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL PARA EQUIPAMENTOS ===== -->
+    <div id="modal-equipamento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-equipamento-titulo">Novo Equipamento</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="form-equipamento">
+                <input type="hidden" id="equipamento-id">
+                <div class="form-group">
+                    <label for="equipamento-codigo">Código</label>
+                    <input type="text" id="equipamento-codigo" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-nome">Nome/Modelo</label>
+                    <input type="text" id="equipamento-nome" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-categoria">Categoria</label>
+                    <select id="equipamento-categoria" class="form-control" required>
+                        <option value="">Selecione...</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Notebook">Notebook</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Impressora">Impressora</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-numero-serie">Número de Série</label>
+                    <input type="text" id="equipamento-numero-serie" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-estado">Estado do Equipamento</label>
+                    <select id="equipamento-estado" class="form-control" required>
+                        <option value="Novo">Novo</option>
+                        <option value="Bom">Bom</option>
+                        <option value="Regular">Regular</option>
+                        <option value="Precisa de reparos">Precisa de reparos</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-localizacao">Localização</label>
+                    <input type="text" id="equipamento-localizacao" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-status">Status</label>
+                    <select id="equipamento-status" class="form-control" required>
+                        <option value="Disponível">Disponível</option>
+                        <option value="Em uso">Em uso</option>
+                        <option value="Em manutenção">Em manutenção</option>
+                        <option value="Descartado">Descartado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="equipamento-observacoes">Observações</label>
+                    <textarea id="equipamento-observacoes" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-equipamento">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL PARA TRANSFERÊNCIAS ===== -->
+    <div id="modal-transferencia" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-transferencia-titulo">Nova Transferência</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="form-transferencia">
+                <input type="hidden" id="transferencia-id">
+                
+                <div class="form-group">
+                    <label for="transferencia-tipo">Tipo de Transferência</label>
+                    <select id="transferencia-tipo" class="form-control" required>
+                        <option value="">Selecione o tipo...</option>
+                        <option value="Empréstimo">Empréstimo</option>
+                        <option value="Alocação Departamental">Alocação Departamental</option>
+                        <option value="Alocação Orgânica">Alocação Orgânica</option>
+                        <option value="Transferência Externa">Transferência Externa</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-equipamento">Equipamento</label>
+                    <select id="transferencia-equipamento" class="form-control" required>
+                        <option value="">Selecione um equipamento disponível...</option>
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-responsavel">Responsável</label>
+                    <input type="text" id="transferencia-responsavel" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-destino">Destino</label>
+                    <input type="text" id="transferencia-destino" class="form-control" required placeholder="Departamento, orgânica ou entidade externa">
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-departamento">Departamento/Setor</label>
+                    <input type="text" id="transferencia-departamento" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-data-saida">Data de Saída</label>
+                    <input type="date" id="transferencia-data-saida" class="form-control" required>
+                </div>
+                
+                <div class="form-group" id="previsao-group">
+                    <label for="transferencia-data-previsao">Previsão de Retorno</label>
+                    <input type="date" id="transferencia-data-previsao" class="form-control">
+                    <small class="form-text">Deixe em branco para transferências permanentes</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-finalidade">Finalidade</label>
+                    <textarea id="transferencia-finalidade" class="form-control" rows="3" placeholder="Descreva o motivo e finalidade da transferência"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transferencia-observacoes">Observações</label>
+                    <textarea id="transferencia-observacoes" class="form-control" rows="3"></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-transferencia">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL PARA MANUTENÇÕES ===== -->
+    <div id="modal-manutencao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-manutencao-titulo">Nova Manutenção</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="form-manutencao">
+                <input type="hidden" id="manutencao-id">
+                <div class="form-group">
+                    <label for="manutencao-equipamento">Equipamento</label>
+                    <select id="manutencao-equipamento" class="form-control" required>
+                        <option value="">Selecione um equipamento...</option>
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="manutencao-data">Data</label>
+                    <input type="date" id="manutencao-data" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="manutencao-tipo">Tipo de Manutenção</label>
+                    <select id="manutencao-tipo" class="form-control" required>
+                        <option value="Preventiva">Preventiva</option>
+                        <option value="Corretiva">Corretiva</option>
+                        <option value="Preditiva">Preditiva</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="manutencao-descricao">Descrição</label>
+                    <textarea id="manutencao-descricao" class="form-control" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="manutencao-tecnico">Técnico/Responsável</label>
+                    <input type="text" id="manutencao-tecnico" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="manutencao-custo">Custo (MT)</label>
+                    <input type="number" id="manutencao-custo" class="form-control" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="manutencao-observacoes">Observações</label>
+                    <textarea id="manutencao-observacoes" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-manutencao">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL PARA DEVOLUÇÃO ===== -->
+    <div id="modal-devolucao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Retorno</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="form-devolucao">
+                <input type="hidden" id="devolucao-id">
+                <div class="form-group">
+                    <label for="devolucao-equipamento">Equipamento</label>
+                    <input type="text" id="devolucao-equipamento" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="devolucao-responsavel">Responsável</label>
+                    <input type="text" id="devolucao-responsavel" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="devolucao-data-saida">Data de Saída</label>
+                    <input type="text" id="devolucao-data-saida" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="devolucao-data-retorno">Data de Retorno</label>
+                    <input type="date" id="devolucao-data-retorno" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="devolucao-estado">Estado do Equipamento no Retorno</label>
+                    <select id="devolucao-estado" class="form-control" required>
+                        <option value="Bom">Bom</option>
+                        <option value="Regular">Regular</option>
+                        <option value="Precisa de reparos">Precisa de reparos</option>
+                        <option value="Danificado">Danificado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="devolucao-observacoes">Observações</label>
+                    <textarea id="devolucao-observacoes" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-devolucao">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Registrar Retorno</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Sistema de Gestão de Equipamentos de TI &copy; 2025</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="js/Storage.js"></script>
+    <script src="js/JavaScript.js"></script>
+    <script src="js/Responsive.js"></script>
+</body>
+</html>
